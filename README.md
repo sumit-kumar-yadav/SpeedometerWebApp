@@ -191,23 +191,6 @@ Component unmounts
 
 ---
 
-### `components/GaugeChart.jsx`
-
-An alternative gauge implementation using `@mui/x-charts` `<Gauge>` primitives. Built and available but **not currently wired into `App.jsx`** — the project currently uses `react-d3-speedometer` instead.
-
-**Architecture of `GaugeChart`:**
-
-```
-<Gauge>                        ← MUI container; renders arc + handles layout
-  ├── arc rendering            ← built-in GaugeReferenceArc + GaugeValueArc (via Gauge)
-  ├── <GaugeNeedle />          ← custom child using useGaugeState()
-  │    └── CSS transform + transition  ← smooth rotation animation
-  └── <SpeedLabel />           ← custom child using useGaugeState() for cx/cy
-       └── style={{ fill }}    ← inline CSS overrides MUI theme (avoids black text)
-```
-
----
-
 ## 8. Data Flow Inside the Frontend
 
 ```
